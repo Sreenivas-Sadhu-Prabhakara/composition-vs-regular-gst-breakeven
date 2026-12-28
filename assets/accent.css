@@ -48,3 +48,5 @@ dl.be dd { margin:2px 0 0; color:var(--ink-2); }
 }
 @media print { .prose { display:none; } .cols.calc { display:block; } }
 .result > div > h2 { font-size:1.05rem; margin:22px 0 4px; }
+@media (min-width:860px){ .result { position:sticky; top:70px; max-height:calc(100vh - 86px); overflow-y:auto; } }
+@media print { .result { position:static; max-height:none; overflow:visible; } }
