@@ -60,13 +60,9 @@
       document.getElementById("limit-src").appendChild(h("span", null, ["Prefilled from ", link(cat.limitSrc, cat.limitRule), ", checked " + RULES.checked + ". Applies to last year's aggregate turnover on your PAN."]));
     }
     if (!reset) return;
-    el.compRate.value = cat ? cat.compRate : "";
-    el.limit.value = cat ? B.defaultLimit(el.category.value, el.stateGroup.value) : "";
-    el.outRate.value = cat && cat.regularRate ? cat.regularRate : "";
-    el.exemptInputGst.value = "";
-    el.restaurantCredit.value = "";
+    var v = B.prefill(el.category.value, el.stateGroup.value);
+    Object.keys(v).forEach(function (k) { el[k].value = v[k]; });
     if (cat && !cat.lowLimit) el.stateGroup.value = "";
-    if (cat && el.category.value === "restaurant") el.b2b.value = "0";
     answers = {};
   }
 
@@ -165,7 +161,7 @@
     block("Regular, monthly", l.monthly);
     block("Regular, quarterly (QRMP)", l.qrmp, "Not open: QRMP is for aggregate turnover up to Rs 5 crore.");
     wrap.appendChild(h("p", { class: "hint-p" }, [
-      l.gstr9 === false ? "GSTR-9 is left out: aggregate turnover up to Rs 2 crore is exempt from it, " :
+      l.gstr9 === false ? "GSTR-9 is left out: last year's and this year's turnover are up to Rs 2 crore, and aggregate turnover for the year up to Rs 2 crore is exempt from it, " :
         l.gstr9 ? "GSTR-9 is counted: aggregate turnover is above Rs 2 crore. The exemption is " :
         "GSTR-9 is counted because last year's aggregate turnover is blank. Up to Rs 2 crore it is exempt, ",
       link(RULES.gstr9Src, RULES.gstr9Rule), ". No extension is recorded for any date: check the GST portal."

@@ -245,3 +245,30 @@ test("formatting uses Indian grouping and paise", () => {
   assert.equal(B.formatMoney(-R("999")), "−₹999.00");
   assert.equal(B.formatPct(44605n), "44.605%");
 });
+
+// ---- Review fixes ------------------------------------------------------------------------------
+test("GSTR-9 turns on this year's turnover too, not only last year's", () => {
+  // Review fix: last year Rs 1.2 crore, this year Rs 2.1 crore. The page said GSTR-9 was left out,
+  // but the exemption is for aggregate turnover of the year the return is for.
+  const a = B.analyse(raw({ lastYear: "1,20,00,000", sales: "2,10,00,000" }));
+  assert.equal(a.ok, true);
+  assert.equal(a.load.gstr9, true);
+  assert.equal(a.load.monthly.totals.returns, 25);
+  assert.equal(B.complianceLoad(R("1,20,00,000"), R("2,00,00,000")).gstr9, false, "exactly Rs 2 crore is exempt");
+  assert.equal(B.complianceLoad(R("1,20,00,000"), R("2,00,00,000.01")).gstr9, true);
+});
+
+test("a category change clears what the tool filled in for the old one", () => {
+  // Review fix: a restaurant's prefilled 0% B2B share stayed when the user switched to trader,
+  // and the trader's verdict was worked out at 0% B2B the user never typed.
+  assert.equal(B.prefill("restaurant", "other").b2b, "0");
+  assert.equal(B.prefill("restaurant", "other").outRate, "5");
+  const t = B.prefill("trader", "other");
+  assert.equal(t.b2b, "", "B2B share must be entered again");
+  assert.equal(t.outRate, "");
+  assert.equal(t.compRate, "1");
+  assert.equal(t.limit, "1,50,00,000");
+  assert.equal(B.prefill("trader", "low").limit, "75,00,000");
+  assert.equal(B.prefill("services", "low").limit, "50,00,000");
+  assert.equal(B.analyse(raw({ b2b: t.b2b })).ok, false, "no result until the share is entered");
+});

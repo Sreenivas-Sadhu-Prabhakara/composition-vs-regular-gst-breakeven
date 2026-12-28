@@ -191,14 +191,28 @@
     return stateGroup === "low" && cat.lowLimit ? cat.lowLimit : cat.limit;
   }
 
+  /* What a change of category puts in the form. Nothing the tool filled in for the old category
+     stays: a restaurant's 0% B2B share must not become a trader's. */
+  function prefill(catKey, stateGroup) {
+    var cat = category(catKey);
+    return {
+      compRate: cat ? cat.compRate : "", limit: cat ? defaultLimit(catKey, stateGroup) : "",
+      outRate: cat && cat.regularRate ? cat.regularRate : "", b2b: catKey === "restaurant" ? "0" : "",
+      exemptInputGst: "", restaurantCredit: ""
+    };
+  }
+
   // ---- compliance load ---------------------------------------------------------------------
   function sumRows(rows) {
     return rows.reduce(function (a, r) { return { returns: a.returns + r.times, payments: a.payments + r.payments }; }, { returns: 0, payments: 0 });
   }
   /* Filings in a year under each regime. GSTR-9 joins regular only above its threshold; QRMP is
-     offered only up to its limit. aggregate: last year's aggregate turnover (null = unknown). */
-  function complianceLoad(aggregate) {
-    var f = RULES.filings, needs9 = aggregate === null ? null : aggregate > rupees(RULES.gstr9Above);
+     offered only up to its limit. aggregate: last year's aggregate turnover (null = unknown);
+     sales: this year's turnover. GSTR-9 turns on the year's own turnover, so this year above the
+     threshold counts it whatever last year was. */
+  function complianceLoad(aggregate, sales) {
+    var f = RULES.filings, two = rupees(RULES.gstr9Above);
+    var needs9 = sales != null && sales > two ? true : aggregate === null ? null : aggregate > two;
     var monthly = f.monthly.slice(), qrmp = f.qrmp.slice();
     if (needs9 !== false) { monthly.push(f.annual); qrmp.push(f.annual); }
     var out = {
@@ -277,7 +291,7 @@
       margin: breakevenMargin(inp),
       b2b: breakevenB2b(inp),
       eligibility: eligibility(inp, raw.answers || {}, raw.stateGroup),
-      load: complianceLoad(inp.lastYear),
+      load: complianceLoad(inp.lastYear, inp.sales),
       compRateChanged: inp.compRate !== parsePct(cat.compRate).value,
       limitChanged: inp.limit !== rupees(defaultLimit(inp.category, raw.stateGroup)),
       inputShare: r.purchases > 0n ? divRound(inp.inputGst * HUNDRED, r.purchases) : null
@@ -289,7 +303,8 @@
     parseMoney: parseMoney, parsePct: parsePct, divRound: divRound, pct: pct,
     formatMoney: formatMoney, formatPct: formatPct, category: category,
     compute: compute, gapAtMargin: gapAtMargin, breakevenMargin: breakevenMargin, breakevenB2b: breakevenB2b,
-    questions: questions, eligibility: eligibility, defaultLimit: defaultLimit, complianceLoad: complianceLoad,
+    questions: questions, eligibility: eligibility, defaultLimit: defaultLimit, prefill: prefill,
+    complianceLoad: complianceLoad,
     parseInputs: parseInputs, analyse: analyse
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
