@@ -1,0 +1,6 @@
+{
+  "name": "composition-vs-regular-gst-breakeven",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

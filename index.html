@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Composition vs regular GST breakeven · Open MSME</title>
+  <meta name="description" content="Compare the GST composition scheme with regular GST on your own turnover, margin, B2B share and purchase GST, and see the margin and buyer mix at which they break even. Free, runs in your browser, India.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Composition vs regular GST breakeven · Open MSME">
+  <meta property="og:description" content="Net tax, money kept and filings a year under composition and regular GST, with the breakeven margin and B2B share.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">GST breakeven</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tax · India</div>
+        <h1>Composition vs regular GST breakeven</h1>
+        <p class="lede">Enter your turnover, margin, share of sales to GST-registered buyers and the GST on your purchases. See what each option costs you, how many filings each needs, and the margin and buyer mix at which they break even.</p>
+        <div class="who">
+          <span class="pill">Traders, manufacturers, restaurants</span>
+          <span class="pill reg">CGST Act s. 10 · Rule 7</span>
+          <span class="pill">Runs in your browser</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <form class="card-form" id="form" novalidate>
+          <section class="card">
+            <h2>Your business</h2>
+            <div class="field">
+              <label for="category">Kind of business</label>
+              <select id="category">
+                <option value="">Choose…</option>
+                <option value="trader">Trader (buys and resells goods)</option>
+                <option value="manufacturer">Manufacturer</option>
+                <option value="restaurant">Restaurant (no alcohol, not in a hotel with specified premises)</option>
+                <option value="services">Service provider or mixed supplier (s. 10(2A))</option>
+              </select>
+            </div>
+            <div class="field" id="f-stateGroup">
+              <label for="stateGroup">State of registration</label>
+              <select id="stateGroup">
+                <option value="">Choose…</option>
+                <option value="other">Any other State or Union territory</option>
+                <option value="low">Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura or Uttarakhand</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lastYear">Last year's aggregate turnover <span class="hint">all registrations on your PAN, all States, including exempt sales</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="lastYear" inputmode="decimal" autocomplete="off" placeholder="e.g. 48,00,000"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>This year</h2>
+            <div class="field">
+              <label for="sales">Turnover in your State <span class="hint">sales at the prices customers pay you, no GST on the bill</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="sales" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,00,000"></div>
+            </div>
+            <div class="field">
+              <label for="exempt">Of which exempt or nil-rated sales <span class="hint">blank = none</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="exempt" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,00,000"></div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="margin">Gross margin <span class="hint">(sales − purchases) ÷ sales</span></label>
+                <div class="inp has-suf"><input type="text" id="margin" inputmode="decimal" autocomplete="off" placeholder="e.g. 18"><span class="suf">%</span></div>
+              </div>
+              <div class="field">
+                <label for="inputGst">GST on your purchases <span class="hint">for the year, from your purchase bills</span></label>
+                <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="inputGst" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,20,000"></div>
+              </div>
+            </div>
+            <div class="field" id="f-exemptInputGst" hidden>
+              <label for="exemptInputGst">Of which GST on purchases used only for exempt sales <span class="hint">not claimable under regular GST, s. 17(2); blank = none</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="exemptInputGst" inputmode="decimal" autocomplete="off" placeholder="e.g. 20,000"></div>
+            </div>
+            <div class="field" id="f-restaurantCredit" hidden>
+              <label for="restaurantCredit">Of which GST on restaurant service bought from another restaurant, since 1 November 2026 <span class="hint">the only credit a 5% restaurant may claim; blank = none</span></label>
+              <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="restaurantCredit" inputmode="decimal" autocomplete="off" placeholder="e.g. 10,000"></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Your sales under regular GST</h2>
+            <div class="field">
+              <label for="outRate">GST rate on your sales <span class="hint">average across what you sell; find yours with the <a href="https://sreenivas-sadhu-prabhakara.github.io/offline-hsn-sac-gst-rate-finder/">HSN/SAC rate finder</a></span></label>
+              <div class="inp has-suf"><input type="text" id="outRate" inputmode="decimal" autocomplete="off" placeholder="e.g. 18"><span class="suf">%</span></div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="b2b">Share of taxable sales to buyers who claim the GST back <span class="hint">B2B</span></label>
+                <div class="inp has-suf"><input type="text" id="b2b" inputmode="decimal" autocomplete="off" placeholder="e.g. 25"><span class="suf">%</span></div>
+              </div>
+              <div class="field">
+                <label for="pass">GST you could add on top of consumer prices <span class="hint">0 = prices stay as they are</span></label>
+                <div class="inp has-suf"><input type="text" id="pass" inputmode="decimal" autocomplete="off" placeholder="e.g. 0"><span class="suf">%</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Rates and limits <span class="hint">check current rules</span></h2>
+            <div class="row2">
+              <div class="field">
+                <label for="compRate">Composition rate</label>
+                <div class="inp has-suf"><input type="text" id="compRate" inputmode="decimal" autocomplete="off" placeholder="set by kind of business"><span class="suf">%</span></div>
+              </div>
+              <div class="field">
+                <label for="limit">Turnover limit</label>
+                <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="limit" inputmode="decimal" autocomplete="off" placeholder="set by kind of business"></div>
+              </div>
+            </div>
+            <p class="src" id="rate-src"></p>
+            <p class="src" id="limit-src"></p>
+          </section>
+
+          <section class="card">
+            <h2>Compliance cost <span class="hint">your own estimate for a year: accountant, software, your time</span></h2>
+            <div class="row2">
+              <div class="field">
+                <label for="costComp">Under composition</label>
+                <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="costComp" inputmode="decimal" autocomplete="off" placeholder="e.g. 6,000"></div>
+              </div>
+              <div class="field">
+                <label for="costReg">Under regular GST</label>
+                <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="costReg" inputmode="decimal" autocomplete="off" placeholder="e.g. 18,000"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Can you use composition?</h2>
+            <p class="hint-p">A yes to any question closes the scheme. No verdict is confirmed until all are answered.</p>
+            <div id="questions"></div>
+          </section>
+        </form>
+
+        <section class="card result" aria-live="polite">
+          <h2>Result</h2>
+          <div id="out"></div>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="clear" type="button">Clear my figures</button>
+          </div>
+          <p class="hint-p">Your figures are kept only in this browser on this device (local storage), so they are here when you come back. Nothing is sent anywhere. Other devices and other browsers do not see them.</p>
+        </section>
+      </div>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>The tool compares the two options on <strong>what you keep</strong>, not on the tax paid in cash. Under regular GST the GST on a sale to a registered buyer is added on top and passed on, so it costs you nothing however large the payment to the government looks. On a sale to a consumer the shelf price is what the market bears: the share of the GST you cannot add on top comes out of your revenue.</p>
+        <ul>
+          <li><strong>Composition</strong> (CGST Act s. 10): you bill as today, pay the composition rate out of your own pocket — a trader on taxable turnover only, a manufacturer, restaurant or service provider on all turnover in the State — and claim no input credit (s. 10(4)). All purchase GST is a cost.</li>
+          <li><strong>Regular GST</strong>: output GST less input credit. Credit above the year's output GST is carried forward and is <em>not</em> counted as money back. GST on purchases used only for exempt sales is not credited. A restaurant outside specified premises charges 5% and claims no credit, apart from GST on restaurant service bought from another restaurant since 1 November 2026.</li>
+          <li><strong>What you keep</strong> = sales − purchases − tax cost − your compliance cost. Purchases come from your margin: sales × (100% − margin).</li>
+          <li><strong>Breakeven margin</strong>: other figures held, your purchase GST is scaled with purchases as the margin moves from 0% to 100%, and the tool finds where the two options are equal. A high margin means little credit to claim, so composition gains.</li>
+          <li><strong>Breakeven B2B share</strong>: the share of taxable sales to buyers who claim the GST back at which regular GST catches up.</li>
+        </ul>
+        <p>Money is worked in whole paise with exact integer arithmetic and rounded half away from zero at each step. Breakevens are found to 0.001%.</p>
+
+        <details class="assumptions">
+          <summary>Worked example (made-up figures)</summary>
+          <p>A trader, not in one of the eight States, last year ₹55,00,000. This year ₹60,00,000 of taxable sales, gross margin 15% (purchases ₹51,00,000), GST on purchases ₹4,59,000, 18% GST on sales, 30% to registered buyers, consumer prices held (0% pass-through), compliance cost ₹6,000 composition and ₹18,000 regular. All answers no.</p>
+          <p><strong>Composition:</strong> 1% × 60,00,000 = ₹60,000. Keep 60,00,000 − 51,00,000 − 60,000 − 4,59,000 − 6,000 = <strong>₹3,75,000</strong>.</p>
+          <p><strong>Regular:</strong> B2B ₹18,00,000 plus GST ₹3,24,000 on top. Consumers pay ₹42,00,000, of which 42,00,000 × 18/118 = ₹6,40,677.97 is GST, leaving ₹35,59,322.03. Output GST ₹9,64,677.97, credit ₹4,59,000, cash ₹5,05,677.97. Keep 18,00,000 + 35,59,322.03 − 51,00,000 − 18,000 = <strong>₹2,41,322.03</strong>.</p>
+          <p>Composition leaves ₹1,33,677.97 more. Regular catches up at a B2B share of about 44.6%. At 30% B2B there is no breakeven margin: composition leaves more at every margin.</p>
+        </details>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not tell you that you are eligible or compliant. It asks the conditions in s. 10 it can ask; others, such as all registrations on one PAN opting together and the conditions in rule 5, you must check.</li>
+          <li>It uses one average GST rate for your sales and does not look up rates. It does not model credit shared between taxable and exempt sales (rule 42), hotels with specified premises, food delivery apps, reverse charge, or how B2B buyers react to a supplier who issues a bill of supply.</li>
+          <li>Compliance cost is your own estimate. Due dates are as notified and not moved for Sundays; no extension is recorded. The CGST Amendment Bill 2026 is not law and is not applied.</li>
+        </ul>
+        <div class="note">Every rate, limit and date is in one file, <code>assets/rules.js</code>, with its source and the date it was checked (22 December 2026). Confirm them before you opt in or out.</div>
+
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/composition-vs-regular-tax-decider/">Composition vs Regular Tax Decider</a> — the same choice for India and the Philippines, solved for buyer mix.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/cmp-08-composition-filer/">CMP-08 composition filer</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/gst-restaurant-composition-helper/">GST restaurant composition helper</a>.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/offline-hsn-sac-gst-rate-finder/">Offline HSN/SAC + GST-rate finder</a> for the rate on your sales.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/breakeven.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

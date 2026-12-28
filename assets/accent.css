@@ -1,0 +1,50 @@
+:root{--tool:#0e7490}
+
+/* GST breakeven: page-specific pieces. Coloured small text uses --tool-text (contrast). */
+.card-form { display:grid; gap:16px; min-width:0; }
+.card-form .card h2 .hint, .card h2 .hint { font-size:.78rem; font-weight:400; color:var(--ink-3); }
+.hint-p, .src { font-size:.82rem; color:var(--ink-3); margin:6px 0 0; }
+.src a { text-decoration:underline; text-underline-offset:3px; }
+fieldset.q { border:1px solid var(--line); border-radius:8px; margin:0 0 10px; padding:10px 12px; }
+fieldset.q legend { float:left; width:100%; font-size:.88rem; color:var(--ink-2); padding:0; margin-bottom:4px; }
+fieldset.q legend + * { clear:both; }
+label.radio { display:inline-flex; align-items:center; gap:4px; margin-right:18px; font-size:.9rem; padding:6px 0; cursor:pointer; }
+label.radio input { width:18px; height:18px; accent-color:var(--tool); }
+
+.result h3 { font-size:.98rem; margin:18px 0 6px; }
+.result h2 + div h3:first-child { margin-top:4px; }
+.verdict { border:1px solid var(--line-2); border-left:4px solid var(--tool); border-radius:var(--radius); padding:12px 14px; background:var(--surface-2); }
+.verdict.v-closed { border-left-color:var(--bad); }
+.verdict.v-unconfirmed { border-left-color:var(--warn); }
+.verdict ul { margin:6px 0; padding-left:20px; font-size:.88rem; color:var(--ink-2); }
+.v-head { font-weight:700; font-size:1.05rem; margin:0 0 4px; color:var(--ink); }
+.v-sub { font-size:.86rem; color:var(--ink-2); margin:4px 0; }
+.stamp { display:inline-block; font-family:var(--mono); font-size:.75rem; font-weight:700; letter-spacing:.04em; color:var(--ink); border:2px solid var(--warn); border-radius:6px; padding:2px 8px; margin:0 0 8px; }
+.errors { border:1px solid var(--bad); border-radius:var(--radius); padding:12px 14px; }
+.errors ul { margin:6px 0; padding-left:20px; font-size:.88rem; }
+.empty p { color:var(--ink-2); margin:0; }
+dl.be { margin:0; font-size:.88rem; }
+dl.be dt { font-weight:700; color:var(--ink); margin-top:6px; }
+dl.be dd { margin:2px 0 0; color:var(--ink-2); }
+.scroll { margin-top:14px; max-width:100%; overflow-x:auto; }
+.breakdown caption { text-align:left; font-size:.8rem; color:var(--ink-3); padding-bottom:4px; }
+.breakdown th[scope=row] { font-weight:400; }
+.breakdown tr.total th { font-weight:700; border-top:2px solid var(--line-2); }
+.breakdown tr.total td { border-bottom:1px solid var(--line); }
+.breakdown .hint { display:block; font-size:.76rem; color:var(--ink-3); }
+.notes { font-size:.84rem; color:var(--ink-2); padding-left:20px; margin:12px 0 0; }
+.load h3 { margin-top:16px; }
+
+/* Phone: every row becomes a small stacked block with its own labels, nothing cut mid-digit. */
+@media (max-width: 600px) {
+  table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display:block; width:100%; }
+  table.stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  table.stack tr { border-bottom:1px solid var(--line); padding:6px 0; }
+  table.stack th, table.stack td { border:none; padding:2px 0; text-align:left; }
+  table.stack td.num { text-align:left; }
+  table.stack td::before { content:attr(data-label) ": "; font-family:var(--sans); color:var(--ink-3); font-size:.8rem; }
+  .breakdown tr.total th, .breakdown tr.total td { border-top:none; border-bottom:none; }
+  .row2 { grid-template-columns:1fr; gap:0; }
+}
+@media print { .prose { display:none; } .cols.calc { display:block; } }
+.result > div > h2 { font-size:1.05rem; margin:22px 0 4px; }
